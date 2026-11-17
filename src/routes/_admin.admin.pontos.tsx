@@ -44,6 +44,8 @@ function PontosPage() {
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isBatchOpen, setIsBatchOpen] = useState(false);
   const [editingEntry, setEditingEntry] = useState<any>(null);
+  const [formEmployeeId, setFormEmployeeId] = useState<string>("");
+  const [formEntryType, setFormEntryType] = useState<string>("entrada");
 
   const [expandedEmployees, setExpandedEmployees] = useState<Set<string>>(new Set());
 
@@ -209,6 +211,8 @@ function PontosPage() {
 
   const handleEdit = (entry: any) => {
     setEditingEntry(entry);
+    setFormEmployeeId(entry?.employee_id ?? "");
+    setFormEntryType(entry?.entry_type ?? "entrada");
     setIsAddOpen(true);
   };
 
@@ -251,6 +255,7 @@ function PontosPage() {
           <Dialog open={isAddOpen} onOpenChange={(open) => {
             setIsAddOpen(open);
             if (!open) setEditingEntry(null);
+
           }}>
             <DialogContent className="sm:max-w-[500px] rounded-2xl border-none glass-card p-0 overflow-hidden">
 
@@ -282,7 +287,11 @@ function PontosPage() {
                 <div className="p-8 pt-4 space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="employee_id_field">Colaborador *</Label>
-                    <Select name="employee_id" defaultValue={editingEntry?.employee_id} required>
+                    <Select name="employee_id" value={formEmployeeId || undefined} onValueChange={(v) => {
+                      setFormEmployeeId(v);
+                      const emp = employees?.find((e) => e.id === v);
+                      if (emp && !sequenceFor(emp).includes(formEntryType)) setFormEntryType("entrada");
+                    }} required>
                       <SelectTrigger id="employee_id_field" className="rounded-xl h-11 border-border bg-background/50">
                         <SelectValue placeholder="Selecione o funcionário" />
                       </SelectTrigger>
@@ -305,12 +314,15 @@ function PontosPage() {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="entry_type_field">Tipo de Registro *</Label>
-                    <Select name="entry_type" defaultValue={editingEntry?.entry_type || "entrada"} required>
+                    <Select name="entry_type" value={formEntryType} onValueChange={setFormEntryType} required>
                       <SelectTrigger id="entry_type_field" className="rounded-xl h-11 border-border bg-background/50">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {Object.entries(TYPE_LABEL).map(([val, label]) => (
+                        {Object.entries(TYPE_LABEL).filter(([val]) => {
+                          const emp = employees?.find((e) => e.id === formEmployeeId);
+                          return !emp || sequenceFor(emp).includes(val) || val === editingEntry?.entry_type;
+                        }).map(([val, label]) => (
                           <SelectItem key={val} value={val}>{label}</SelectItem>
                         ))}
                       </SelectContent>
@@ -559,7 +571,10 @@ function BatchPontoForm({
             </Button>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {FULL_SEQUENCE.map((t) => (
+            {(selectedEmployees.length && selectedEmployees.every((e) => sequenceFor(e) === SHORT_SEQUENCE)
+              ? SHORT_SEQUENCE
+              : FULL_SEQUENCE
+            ).map((t) => (
               <div key={t} className="space-y-1">
                 <span className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">{TYPE_LABEL[t]}</span>
                 <Input
