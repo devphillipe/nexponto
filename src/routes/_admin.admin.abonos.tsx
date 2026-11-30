@@ -195,7 +195,7 @@ function AbonosPage() {
               <Plus className="h-5 w-5" /> Novo Abono
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[560px] rounded-2xl border-none glass-card p-0 overflow-hidden shadow-2xl max-h-[90dvh] overflow-y-auto">
+          <DialogContent className="sm:max-w-[560px] rounded-2xl border-none glass-card p-0 shadow-2xl max-h-[90dvh] overflow-y-auto">
             <BatchAbonoForm
               employees={employees || []}
               isPending={addMutation.isPending}
@@ -460,7 +460,7 @@ function EditAbonoDialog({ abono, employees, onSave, isPending }: { abono: any, 
           <Edit2 className="h-4 w-4" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[500px] rounded-2xl border-none glass-card p-0 overflow-hidden shadow-2xl">
+      <DialogContent className="sm:max-w-[500px] rounded-2xl border-none glass-card p-0 overflow-y-auto shadow-2xl">
         <form onSubmit={(e) => {
           e.preventDefault();
           const formData = new FormData(e.currentTarget);

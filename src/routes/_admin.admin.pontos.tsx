@@ -241,7 +241,7 @@ function PontosPage() {
                 <Plus className="h-5 w-5" /> Novo Registro
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[640px] rounded-2xl border-none glass-card p-0 overflow-hidden max-h-[90dvh] overflow-y-auto">
+            <DialogContent className="sm:max-w-[640px] rounded-2xl border-none glass-card p-0 max-h-[90dvh] overflow-y-auto">
               <BatchPontoForm
                 employees={(employees as any) || []}
                 defaultDate={date}
@@ -257,7 +257,7 @@ function PontosPage() {
             if (!open) setEditingEntry(null);
 
           }}>
-            <DialogContent className="sm:max-w-[500px] rounded-2xl border-none glass-card p-0 overflow-hidden">
+            <DialogContent className="sm:max-w-[500px] rounded-2xl border-none glass-card p-0 overflow-y-auto">
 
               <form onSubmit={(e) => {
                 e.preventDefault();
