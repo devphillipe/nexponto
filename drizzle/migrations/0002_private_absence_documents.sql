@@ -1,0 +1,3 @@
+CREATE POLICY absence_documents_admin_select ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'absence-documents' AND public.is_admin_of_tenant(((storage.foldername(name))[1])::uuid));
+CREATE POLICY absence_documents_admin_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'absence-documents' AND public.is_admin_of_tenant(((storage.foldername(name))[1])::uuid));
+CREATE POLICY absence_documents_admin_delete ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'absence-documents' AND public.is_admin_of_tenant(((storage.foldername(name))[1])::uuid));
