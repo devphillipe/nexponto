@@ -90,7 +90,9 @@ export function formatDateBr(v: string) {
     .replace(/^(\d{2})\/(\d{2})(\d)/, "$1/$2/$3");
 }
 export function isValidDateBr(v: string) {
-  const m = v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  // DateBrInput mantém apenas os dígitos no estado, enquanto edições podem
+  // iniciar com a data já formatada. Aceite ambas sem mudar o valor exibido.
+  const m = formatDateBr(v).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
   if (!m) return false;
   const [, dd, mm, yyyy] = m;
   const day = +dd, mon = +mm - 1, year = +yyyy;
@@ -98,7 +100,7 @@ export function isValidDateBr(v: string) {
   return dt.getFullYear() === year && dt.getMonth() === mon && dt.getDate() === day;
 }
 export function dateBrToIso(v: string) {
-  const m = v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  const m = formatDateBr(v).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
   return m ? `${m[3]}-${m[2]}-${m[1]}` : "";
 }
 export function dateIsoToBr(iso: string) {
